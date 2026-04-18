@@ -1,0 +1,6 @@
+{
+  "name": "mock",
+  "author": "Ledger Team",
+  "description": "Local mock plugin for development and testing. Replaces variables in templates.",
+  "version": "1.0.0"
+}

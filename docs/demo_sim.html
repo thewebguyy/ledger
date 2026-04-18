@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #1e1e1e; color: #d4d4d4; font-family: monospace; padding: 20px; font-size: 18px; }
+  .cmd { color: #569cd6; }
+  .arg { color: #ce9178; }
+  .success { color: #4ec9b0; }
+  .info { color: #9cdcfe; }
+  .cursor { display: inline-block; width: 10px; height: 20px; background: #fff; animation: blink 1s infinite; vertical-align: middle; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<div id="terminal"></div>
+<script>
+const terminal = document.getElementById('terminal');
+const lines = [
+  { text: "$ ledger create-prompt 'Welcome' 'Hello {name}!'", type: 'cmd' },
+  { text: "✔ Prompt 'Welcome' created (Version 1)", type: 'success' },
+  { text: "", type: 'br' },
+  { text: "$ ledger run 'Welcome' --input '{\"name\": \"Alice\"}'", type: 'cmd' },
+  { text: "✔ Execution 1 successful", type: 'success' },
+  { text: "Result: [MOCK] Hello Alice!", type: 'info' },
+  { text: "", type: 'br' },
+  { text: "$ ledger explain 1", type: 'cmd' },
+  { text: "┌──────────────────────────────────────────────┐", type: 'info' },
+  { text: "│ Execution Breakdown: 1                       │", type: 'info' },
+  { text: "├──────────────────────────────────────────────┤", type: 'info' },
+  { text: "│ Prompt Name │ Welcome                        │", type: 'info' },
+  { text: "│ Version     │ 1                              │", type: 'info' },
+  { text: "│ Hash        │ 876ff126e621ce4531a4a5eb...    │", type: 'info' },
+  { text: "└──────────────────────────────────────────────┘", type: 'info' },
+  { text: "", type: 'br' },
+  { text: "$ ledger share 1", type: 'cmd' },
+  { text: "✔ Shareable Snippet Generated", type: 'success' },
+  { text: "→ Markdown & JSON copied to clipboard!", type: 'info' }
+];
+
+let currentLine = 0;
+let currentChar = 0;
+
+function typeLine() {
+  if (currentLine >= lines.length) return;
+  
+  const line = lines[currentLine];
+  if (line.type === 'br') {
+    terminal.innerHTML += '<br>';
+    currentLine++;
+    setTimeout(typeLine, 500);
+    return;
+  }
+
+  const div = document.createElement('div');
+  div.className = line.type;
+  terminal.appendChild(div);
+  
+  const text = line.text;
+  let i = 0;
+  
+  const interval = setInterval(() => {
+    div.textContent += text[i];
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      currentLine++;
+      setTimeout(typeLine, 800);
+    }
+  }, 50);
+}
+
+typeLine();
+</script>
+</body>
+</html>

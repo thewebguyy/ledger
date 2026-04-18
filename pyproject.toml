@@ -1,0 +1,23 @@
+[project]
+name = "ledger"
+version = "0.1.0"
+description = "A production-grade prompt management and execution system"
+dependencies = [
+    "fastapi",
+    "typer",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "pydantic",
+    "pydantic-settings",
+    "structlog",
+    "uvicorn",
+    "python-dotenv",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
